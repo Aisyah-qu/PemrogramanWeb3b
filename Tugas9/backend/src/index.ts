@@ -1,5 +1,14 @@
+import { z } from 'zod'
+import { zValidator } from '@hono/zod-validator'
 import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
+
+const registerSchema = z.object({
+  nama: z.string().min(3, 'Nama minimal 3 karakter'),
+  email: z.string().email('Format email tidak valid'),
+  password: z.string().min(8, 'Password minimal 8 karakter'),
+  umur: z.number().min(17, 'Umur minimal 17 tahun'),
+})
 
 const app = new Hono()
 
@@ -49,6 +58,55 @@ app.post('/api/inventaris', async (c) => {
   }, 201)
 })
 
+app.post(
+  '/api/auth/register',
+  zValidator('json', registerSchema, (result, c) => {
+    if (!result.success) {
+      return c.json({
+        message: 'Validasi gagal',
+        errors: result.error.issues.map((issue) => ({
+          field: issue.path.join('.'),
+          message: issue.message,
+        })),
+      }, 400)
+    }
+  }),
+  (c) => {
+    const data = c.req.valid('json')
+
+    return c.json({
+      message: 'Pendaftaran berhasil',
+      data: data,
+    }, 201)
+  }
+)
+
+// Tambahkan endpoint register di sini
+app.post(
+  '/api/auth/register',
+  zValidator('json', registerSchema, (result, c) => {
+    if (!result.success) {
+      return c.json({
+        message: 'Validasi gagal',
+        errors: result.error.issues.map((issue) => ({
+          field: issue.path.join('.'),
+          message: issue.message,
+        })),
+      }, 400)
+    }
+  }),
+  (c) => {
+    const data = c.req.valid('json')
+
+    return c.json({
+      message: 'Pendaftaran berhasil',
+      data: data,
+    }, 201)
+  }
+)
+
+// Baris ini tetap paling bawah
+export default app
 serve({
   fetch: app.fetch,
   port: 3000

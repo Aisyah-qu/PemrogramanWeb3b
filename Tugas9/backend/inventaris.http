@@ -13,3 +13,14 @@ Content-Type: application/json
   "jumlah": 10,
   "kondisi": "Baik"
 }
+
+### TEST REGISTER (DATA SALAH)
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "nama": "Al",
+  "email": "email-salah",
+  "password": "123",
+  "umur": 16
+}
