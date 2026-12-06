@@ -1,0 +1,92 @@
+
+/* ==================================
+   1. PENGATURAN DASAR WEBSITE
+   ================================== */
+
+* {
+    margin: 0;                       /* Menghilangkan jarak luar bawaan */
+    padding: 0;                      /* Menghilangkan jarak dalam bawaan */
+    box-sizing: border-box;          /* Mengatur ukuran elemen */
+}
+
+body {
+    font-family: Arial, sans-serif; /* Mengatur jenis huruf */
+    background-color: #FFF7FB;      /* Memberikan warna latar pink muda */
+    color: #493B46;                 /* Mengatur warna tulisan */
+}
+
+
+/* ==================================
+   2. BAGIAN HEADER
+   ================================== */
+
+header {
+    background-color: #EBC9DA;      /* Warna latar bagian header */
+    text-align: center;             /* Membuat tulisan di tengah */
+    padding: 30px;                  /* Memberikan ruang di dalam header */
+}
+
+header h1 {
+    font-size: 36px;                /* Mengatur ukuran tulisan LUNAR */
+    color: #75465F;                 /* Memberikan warna judul */
+}
+
+header p {
+    margin-top: 8px;                /* Memberikan jarak dari judul */
+    font-size: 14px;                /* Mengatur ukuran deskripsi */
+}
+
+
+/* ==================================
+   3. MENU NAVIGASI
+   ================================== */
+
+nav {
+    background-color: #F5E2EC;      /* Warna latar navigasi */
+    display: flex;                  /* Menyusun menu secara horizontal */
+    justify-content: center;        /* Menempatkan menu di tengah */
+    gap: 35px;                      /* Memberikan jarak antar menu */
+    padding: 15px;                  /* Memberikan ruang navigasi */
+}
+
+nav a {
+    text-decoration: none;          /* Menghilangkan garis bawah link */
+    color: #75465F;                 /* Mengatur warna tulisan menu */
+    font-weight: bold;              /* Membuat tulisan menjadi tebal */
+}
+
+
+/* ==================================
+   4. KONTEN UTAMA
+   ================================== */
+
+main {
+    max-width: 900px;               /* Membatasi lebar konten */
+    margin: 40px auto;              /* Menempatkan konten di tengah */
+    padding: 25px;                  /* Memberikan ruang dalam */
+    background-color: white;        /* Memberikan latar putih */
+    border-radius: 15px;             /* Membuat sudut membulat */
+}
+
+main h2 {
+    color: #75465F;                 /* Mengatur warna judul konten */
+    margin-bottom: 12px;            /* Memberikan jarak bawah judul */
+}
+
+
+/* ==================================
+   5. TAMPILAN LAYAR HP
+   ================================== */
+
+@media (max-width: 600px) {
+
+    nav {
+        gap: 15px;                  /* Memperkecil jarak menu */
+        flex-wrap: wrap;            /* Mengizinkan menu turun baris */
+    }
+
+    header h1 {
+        font-size: 30px;            /* Memperkecil judul di HP */
+    }
+
+}
